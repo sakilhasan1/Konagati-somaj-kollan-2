@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বইসমূহ | কোনাগাঁতী সমাজ কল্যান সংস্থা</title>
+  <style>
+    /* =========================================================
+       ১. প্রোফেশনাল কালার প্যালেট ও বেসিক স্টাইল
+       ========================================================= */
+    :root {
+      --primary: #047857;
+      --primary-dark: #064e3b;
+      --primary-soft: #ecfdf5;
+      --accent: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =========================================================
+       ২. হেডার ও স্লাইড-আউট সাইডবার
+       ========================================================= */
+    header {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      margin-right: 6px;
+      font-size: 0.92rem;
+    }
+
+    .desktop-nav a {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 290px;
+      max-width: 84vw;
+      height: 100dvh;
+      background: #ffffff;
+      z-index: 100;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .sidebar-links {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-links a {
+      padding: 11px 14px;
+      border-radius: 9px;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+
+    .sidebar-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sidebar-footer strong {
+      color: var(--primary-dark);
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       ৩. বইসমূহ কার্ড ও গ্রিড
+       ========================================================= */
+    .section-block {
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      color: var(--primary-dark);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .book-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .book-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .book-author {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none !important;
+      margin-top: 6px;
+      width: fit-content;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* =========================================================
+       ৪. ফুটার ও রেসপনসিভ মিডিয়া কুয়েরি
+       ========================================================= */
+    footer {
+      margin-top: 36px;
+      padding: 24px 0;
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer strong { color: #ffffff; }
+    footer .muted { color: #94a3b8; }
+
+    @media (max-width: 480px) {
+      .brand { font-size: 1.02rem; }
+      .brand-sub { display: none; }
+      .card { padding: 16px; }
+    }
+
+    @media (min-width: 600px) {
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .books-grid { grid-template-columns: repeat(3, 1fr); }
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand-group">
+        <a href="index.html" class="brand">কোনাগাঁতী সমাজ কল্যান সংস্থা</a>
+        <span class="brand-sub">কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</span>
+      </div>
+
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="প্রধান মেনু">
+          <a href="index.html">হোম</a>
+          <a href="index.html#committee">পরিচালনা পর্ষদ</a>
+          <a href="index.html#gallery">গ্যালারি</a>
+          <a href="books.html">বইসমূহ</a>
+          <a href="index.html#volunteer">আবেদন</a>
+          <a href="index.html#contact">যোগাযোগ</a>
+          <!-- নতুন পেজের শীর্ষ মেনু লিংক চাইলে এখানে যোগ করুন -->
+        </nav>
+
+        <button type="button" id="openSidebarBtn" class="menu-btn" aria-label="মেনু খুলুন" aria-expanded="false">
+          <span>☰</span>
+          <span>মেনু</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- স্লাইড-আউট সাইডবার -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <aside id="sidebarDrawer" class="sidebar" aria-hidden="true">
+    <div>
+      <div class="sidebar-header">
+        <div class="sidebar-title">কোনাগাঁতী সমাজ কল্যান সংস্থা</div>
+        <button type="button" id="closeSidebarBtn" class="close-btn" aria-label="মেনু বন্ধ করুন">✕</button>
+      </div>
+
+      <!-- সাইডবার লিংকসমূহ -->
+      <nav class="sidebar-links">
+        <a href="index.html" class="sidebar-link">🏠 হোম পেজ</a>
+        <a href="index.html#committee" class="sidebar-link">👥 পরিচালনা পর্ষদ</a>
+        <a href="index.html#gallery" class="sidebar-link">🖼️ ফটো গ্যালারি</a>
+        <a href="books.html" class="sidebar-link">📚 বইসমূহ</a>
+        <!-- নতুন পেজের লিংক এখানে যুক্ত করুন (উদাহরণ: <a href="notices.html" class="sidebar-link">📢 নোটিশ</a>) -->
+        <a href="index.html#volunteer" class="sidebar-link">🤝 স্বেচ্ছাসেবী আবেদন</a>
+        <a href="index.html#help" class="sidebar-link">🆘 সাহায্যের আবেদন</a>
+        <a href="index.html#contact" class="sidebar-link">📞 যোগাযোগ ও বিকাশ</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>অফিসিয়াল বিকাশ নম্বর:</div>
+      <strong>01616-273072</strong>
+      <div>কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <section class="section-block card">
+      <div class="section-header">
+        <h1 class="section-title">বইসমূহ</h1>
+        <span class="muted">সংস্থার প্রকাশিত ও সংগৃহীত বই ও প্রকাশনাসমূহ</span>
+      </div>
+      <div id="booksList" class="books-grid"></div>
+    </section>
+  </main>
+
+  <!-- ফুটার -->
+  <footer>
+    <div class="container">
+      <p>© <span id="currentYear"></span> <strong>কোনাগাঁতী সমাজ কল্যান সংস্থা</strong>। সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="muted" style="margin-top: 6px;">
+        কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া • বিকাশ: 01616-273072
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ৫. বইয়ের তালিকা ও সহজ জাভাস্ক্রিপ্ট
+       ========================================================= -->
+  <script>
+    const BOOKS_LIST = [
+      {
+        title: "সংস্থার বার্ষিক প্রতিবেদন ও কার্যক্রম সংকলন",
+        author: "কোনাগাঁতী সমাজ কল্যান সংস্থা",
+        description: "সংস্থার সামাজিক ও মানবিক কার্যক্রমের সংক্ষিপ্ত বিবরণ ও সংকলন।",
+        link: ""
+      },
+      {
+        title: "সামাজিক সচেতনতা ও মানবিক সহায়তা নির্দেশিকা",
+        author: "সম্পাদনা পর্ষদ",
+        description: "স্বেচ্ছাসেবক ও এলাকাবাসীর জন্য প্রয়োজনীয় নির্দেশিকা ও তথ্য।",
+        link: ""
+      }
+    ];
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // সাইডবার খোলা ও বন্ধ করা
+    const openBtn = document.getElementById("openSidebarBtn");
+    const closeBtn = document.getElementById("closeSidebarBtn");
+    const drawer = document.getElementById("sidebarDrawer");
+    const backdrop = document.getElementById("sidebarBackdrop");
+
+    const openMenu = () => {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      openBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeMenu = () => {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      openBtn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+
+    openBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    backdrop.addEventListener("click", closeMenu);
+    document.querySelectorAll(".sidebar-link").forEach((a) => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) closeMenu();
+    });
+
+    // বইয়ের কার্ড রেন্ডার
+    const booksBox = document.getElementById("booksList");
+    BOOKS_LIST.forEach((book) => {
+      const author = book.author ? `<div class="book-author">লেখক/প্রকাশনা: ${book.author}</div>` : "";
+      const desc = book.description ? `<p class="muted">${book.description}</p>` : "";
+      const linkBtn = book.link.trim()
+        ? `<a href="${book.link.trim()}" target="_blank" rel="noopener" class="btn btn-primary">বই দেখুন / পড়ুন</a>`
+        : "";
+
+      booksBox.innerHTML += `
+        <div class="book-card">
+          <h3>${book.title}</h3>
+          ${author}
+          ${desc}
+          ${linkBtn}
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
+
